@@ -1,0 +1,203 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* ── Inputs ─────────────────────────────────────────────── */
+input, textarea, select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s;
+  background: white;
+}
+input:focus, textarea:focus { border-color: #3b82f6; }
+textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+button {
+  padding: 0.6rem 1.2rem;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.15s;
+}
+button:hover:not(:disabled) { background: #2563eb; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+button.secondary { background: #64748b; }
+button.secondary:hover:not(:disabled) { background: #475569; }
+button.danger { background: #ef4444; }
+button.danger:hover:not(:disabled) { background: #dc2626; }
+
+/* ── Auth pages ──────────────────────────────────────────── */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 1rem;
+  padding: 1rem;
+}
+.auth-container h1 { font-size: 1.5rem; color: #3b82f6; font-weight: 700; }
+.auth-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.auth-form h2 { font-size: 1.25rem; }
+.auth-form p { font-size: 0.9rem; color: #64748b; text-align: center; }
+.auth-form a { color: #3b82f6; text-decoration: none; }
+
+/* ── Dashboard ───────────────────────────────────────────── */
+.dashboard header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+}
+.dashboard header h1 { color: #3b82f6; font-size: 1.25rem; }
+.dashboard header div { display: flex; align-items: center; gap: 1rem; }
+.dashboard header span { color: #64748b; font-size: 0.9rem; }
+.dashboard nav {
+  display: flex;
+  gap: 1rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+}
+.dashboard nav a {
+  padding: 1.25rem 2rem;
+  background: white;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: #1e293b;
+  font-weight: 500;
+  border: 1px solid #e2e8f0;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 160px;
+}
+.dashboard nav a:hover { border-color: #3b82f6; color: #3b82f6; background: #eff6ff; }
+.dashboard nav a span { font-size: 0.8rem; color: #94a3b8; font-weight: 400; }
+
+/* ── Page layout ─────────────────────────────────────────── */
+.page { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+.page h2 { margin-bottom: 1.25rem; font-size: 1.25rem; }
+
+.breadcrumb { margin-bottom: 1rem; }
+.breadcrumb a { color: #64748b; text-decoration: none; font-size: 0.9rem; }
+.breadcrumb a:hover { color: #3b82f6; }
+
+/* ── Activity form ───────────────────────────────────────── */
+.activity-form {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.activity-form .row { display: flex; gap: 0.5rem; }
+
+/* ── Activity list ───────────────────────────────────────── */
+.activity-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.activity-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.activity-item .info { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.activity-item .info strong { font-size: 1rem; }
+.activity-item .info p { font-size: 0.9rem; color: #475569; margin-top: 0.25rem; }
+.activity-item .meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.activity-item .actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+.activity-item .actions button { padding: 0.3rem 0.75rem; font-size: 0.85rem; }
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  background: #eff6ff;
+  color: #3b82f6;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+small { color: #94a3b8; font-size: 0.8rem; }
+
+/* ── Chat ────────────────────────────────────────────────── */
+.chat-page { display: flex; flex-direction: column; height: calc(100vh - 6rem); }
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 0;
+}
+.message { max-width: 75%; padding: 0.75rem 1rem; border-radius: 0.75rem; line-height: 1.6; }
+.message.user { align-self: flex-end; background: #3b82f6; color: white; }
+.message.assistant { align-self: flex-start; background: white; border: 1px solid #e2e8f0; }
+.message.thinking { opacity: 0.6; font-style: italic; }
+.chat-input { display: flex; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+.chat-input input { flex: 1; }
+
+/* ── Summary ─────────────────────────────────────────────── */
+.summary-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  white-space: pre-wrap;
+}
+
+/* ── Feedback ────────────────────────────────────────────── */
+.error {
+  color: #ef4444;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  background: #fef2f2;
+  border-radius: 0.5rem;
+  border: 1px solid #fecaca;
+}
+.empty { color: #94a3b8; text-align: center; padding: 2rem; }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .dashboard header { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+  .dashboard nav { flex-direction: column; }
+  .dashboard nav a { min-width: unset; }
+  .activity-item { flex-direction: column; }
+  .activity-item .actions { align-self: flex-end; }
+  .message { max-width: 90%; }
+}
